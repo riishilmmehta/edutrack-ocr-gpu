@@ -7,10 +7,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-# Install Python 3.10, pip, and OpenCV/PaddlePaddle system runtime libraries.
+# Install Python 3.10, pip, curl (for container health/debug checks), and OpenCV/PaddlePaddle system runtime libraries.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3.10 \
     python3-pip \
+    curl \
     libgl1 \
     libglib2.0-0 \
     libgomp1 \
@@ -32,3 +33,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" || exit 1
 
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+

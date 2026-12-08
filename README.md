@@ -27,8 +27,8 @@ edutrack-ocr-gpu/
 ├── LICENSE
 ├── examples/
 │   └── sample_id_card.jpg
-└── tests/
-    └── test_app.py
+├── tests/
+│   └── test_app.py
 └── .github/
     └── workflows/
         └── docker-publish.yml
@@ -36,20 +36,18 @@ edutrack-ocr-gpu/
 
 ## Quick start (Docker + GPU)
 
-> ⚠️ Pre-built image not yet published / GPU-verified. Build locally (below) or check the **Packages** tab on GitHub once the Actions workflow finishes building `ghcr.io/riishilmmehta/edutrack-ocr-gpu:latest`.
+Pull the pre-built image from GHCR and run with GPU access:
 
-Build and run locally:
+```bash
+docker pull ghcr.io/riishilmmehta/edutrack-ocr-gpu:latest
+docker run --gpus all -p 8000:8000 ghcr.io/riishilmmehta/edutrack-ocr-gpu:latest
+```
+
+Or build locally:
 
 ```bash
 docker build -t edutrack-ocr-gpu:latest .
 docker run --gpus all -p 8000:8000 edutrack-ocr-gpu:latest
-```
-
-Once published to GHCR (and tested on an NVIDIA GPU host):
-
-```bash
-# docker pull ghcr.io/riishilmmehta/edutrack-ocr-gpu:latest
-# docker run --gpus all -p 8000:8000 ghcr.io/riishilmmehta/edutrack-ocr-gpu:latest
 ```
 
 Verify the service is running:
