@@ -1,0 +1,9 @@
+--extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu120/
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+paddlepaddle-gpu==2.6.1.post120
+paddleocr==2.8.1
+pillow==10.4.0
+numpy==1.26.4
