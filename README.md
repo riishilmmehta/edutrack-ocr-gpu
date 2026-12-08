@@ -36,6 +36,13 @@ edutrack-ocr-gpu/
 
 ## Quick start (Docker + GPU)
 
+> ⚠️ **Container GPU status:** the OCR engine (`ocr_engine.py` / `app.py`) has been
+> verified end-to-end on a real NVIDIA Tesla T4 GPU (Google Colab), confirming
+> `gpu_enabled: true`, 15/15 sample card fields detected, and GPU-resident inference
+> (`2838 MiB` VRAM in `nvidia-smi`).
+> The Docker container itself (`docker run --gpus all ...`) has not yet been
+> run on a GPU host — this is the next verification step before NGC submission.
+
 Pull the pre-built image from GHCR and run with GPU access:
 
 ```bash
